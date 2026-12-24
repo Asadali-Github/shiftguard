@@ -1,0 +1,41 @@
+# Secrets and credentials
+.env
+.env.*
+kaggle.json
+
+# Editor
+.vscode/
+
+# Data (never committed; IEEE-CIS competition data may not be redistributed)
+data/raw/
+data/processed/
+*.duckdb*
+
+# Model artifacts
+artifacts/*.pkl
+artifacts/*.joblib
+artifacts/*.txt
+artifacts/*.lgb
+artifacts/*.model
+
+# Experiment tracking
+mlruns/
+
+# dbt
+target/
+dbt_packages/
+dbt_shiftguard/target/
+dbt_shiftguard/dbt_packages/
+dbt_shiftguard/logs/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+dist/
+build/
+.coverage

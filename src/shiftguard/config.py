@@ -53,6 +53,8 @@ LGBM_PARAMS = {
     "num_threads": 8,
     "verbosity": -1,
 }
+# Small settings for the synthetic fixture (tests and the demo bundle only).
+DEMO_LGBM_PARAMS = {"num_leaves": 7, "min_data_in_leaf": 20, "num_threads": 2}
 MAX_ROUNDS = 2_000
 EARLY_STOPPING_ROUNDS = 100
 TRAIN_HOLDOUT_FRACTION = 0.10

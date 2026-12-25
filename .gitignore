@@ -11,12 +11,9 @@ data/raw/
 data/processed/
 *.duckdb*
 
-# Model artifacts
-artifacts/*.pkl
-artifacts/*.joblib
-artifacts/*.txt
-artifacts/*.lgb
-artifacts/*.model
+# Model artifacts (only the small synthetic demo bundle is committed)
+artifacts/*
+!artifacts/demo/
 
 # Experiment tracking
 mlruns/
@@ -39,3 +36,6 @@ __pycache__/
 dist/
 build/
 .coverage
+
+# Local working notes
+HANDOFF.md

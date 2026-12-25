@@ -5,4 +5,4 @@ calibration -> cost-sensitive APPROVE / BLOCK / ESCALATE policy under a fixed an
 review budget, evaluated week by week on out-of-time data. See docs/SPEC.md.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"

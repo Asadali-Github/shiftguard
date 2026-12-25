@@ -106,54 +106,54 @@ Differences are strategy_b minus strategy_a, so positive favours strategy_a. A d
 
 | metric | budget | strategy_a | strategy_b | difference_b_minus_a | ci_low | ci_high | windows_a_better | windows_total | p_weekly_exact | p_daily_sign_flip | p_holm | reading |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| cost | 2% | venn_abers_vor | approve_all | 2.4154e+05 | 1.8764e+05 | 2.9326e+05 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
-| cost | 2% | venn_abers_vor | raw_threshold_0.5 | 1.6516e+05 | 1.2038e+05 | 2.0694e+05 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
+| cost | 2% | venn_abers_vor | approve_all | 241,538 | 187,645 | 293,261 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
+| cost | 2% | venn_abers_vor | raw_threshold_0.5 | 165,164 | 120,381 | 206,937 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
 | cost | 2% | venn_abers_vor | raw_threshold_tuned | 78,517 | 59,740 | 99,743 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
-| cost | 2% | venn_abers_vor | raw_vor | 7,669.2 | -750.28 | 16,053 | 4 | 4 | 0.1250 | 0.0951 | 1.0000 | no clear difference |
-| cost | 2% | venn_abers_vor | raw_vor_untuned | 10,162 | 735.86 | 19,567 | 3 | 4 | 0.2500 | 0.0473 | 0.8034 | no clear difference |
-| cost | 2% | venn_abers_vor | platt_vor | 1,212.6 | -1,592.8 | 4,348.3 | 3 | 4 | 0.3750 | 0.5027 | 1.0000 | no clear difference |
-| cost | 2% | venn_abers_vor | isotonic_vor | 1,701.8 | -772.68 | 6,186.9 | 2 | 4 | 0.8750 | 0.9906 | 1.0000 | no clear difference |
-| cost | 2% | venn_abers_vor | venn_abers_vor_untuned | 411.15 | -850.27 | 1,912.8 | 2 | 4 | 0.6250 | 0.6259 | 1.0000 | no clear difference |
-| cost | 2% | venn_abers_vor | venn_abers_uncertainty_first | 2,229.2 | -402.62 | 6,786.1 | 3 | 4 | 0.3750 | 0.5432 | 1.0000 | no clear difference |
-| cost | 5% | venn_abers_vor | approve_all | 2.6266e+05 | 2.0932e+05 | 3.1348e+05 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
-| cost | 5% | venn_abers_vor | raw_threshold_0.5 | 1.8629e+05 | 1.4274e+05 | 2.2676e+05 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
-| cost | 5% | venn_abers_vor | raw_threshold_tuned | 99,640 | 79,148 | 1.2127e+05 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
-| cost | 5% | venn_abers_vor | raw_vor | -174.76 | -3,989 | 3,270.8 | 1 | 4 | 1.0000 | 0.9218 | 0.9218 | no clear difference |
-| cost | 5% | venn_abers_vor | raw_vor_untuned | -174.76 | -3,989 | 3,270.8 | 1 | 4 | 1.0000 | 0.9218 | 1.0000 | no clear difference |
-| cost | 5% | venn_abers_vor | platt_vor | -663.65 | -2,604.4 | 1,287 | 1 | 4 | 0.7500 | 0.5594 | 1.0000 | no clear difference |
-| cost | 5% | venn_abers_vor | isotonic_vor | 29.505 | -1,619.3 | 1,847.8 | 3 | 4 | 1.0000 | 0.9728 | 1.0000 | no clear difference |
+| cost | 2% | venn_abers_vor | raw_vor | 7,669 | -750 | 16,053 | 4 | 4 | 0.1250 | 0.0951 | 1.0000 | no clear difference |
+| cost | 2% | venn_abers_vor | raw_vor_untuned | 10,162 | 736 | 19,567 | 3 | 4 | 0.2500 | 0.0473 | 0.8034 | no clear difference |
+| cost | 2% | venn_abers_vor | platt_vor | 1,213 | -1,593 | 4,348 | 3 | 4 | 0.3750 | 0.5027 | 1.0000 | no clear difference |
+| cost | 2% | venn_abers_vor | isotonic_vor | 1,702 | -773 | 6,187 | 2 | 4 | 0.8750 | 0.9906 | 1.0000 | no clear difference |
+| cost | 2% | venn_abers_vor | venn_abers_vor_untuned | 411 | -850 | 1,913 | 2 | 4 | 0.6250 | 0.6259 | 1.0000 | no clear difference |
+| cost | 2% | venn_abers_vor | venn_abers_uncertainty_first | 2,229 | -403 | 6,786 | 3 | 4 | 0.3750 | 0.5432 | 1.0000 | no clear difference |
+| cost | 5% | venn_abers_vor | approve_all | 262,660 | 209,315 | 313,482 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
+| cost | 5% | venn_abers_vor | raw_threshold_0.5 | 186,287 | 142,745 | 226,757 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
+| cost | 5% | venn_abers_vor | raw_threshold_tuned | 99,640 | 79,148 | 121,266 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
+| cost | 5% | venn_abers_vor | raw_vor | -175 | -3,989 | 3,271 | 1 | 4 | 1.0000 | 0.9218 | 0.9218 | no clear difference |
+| cost | 5% | venn_abers_vor | raw_vor_untuned | -175 | -3,989 | 3,271 | 1 | 4 | 1.0000 | 0.9218 | 1.0000 | no clear difference |
+| cost | 5% | venn_abers_vor | platt_vor | -664 | -2,604 | 1,287 | 1 | 4 | 0.7500 | 0.5594 | 1.0000 | no clear difference |
+| cost | 5% | venn_abers_vor | isotonic_vor | 30 | -1,619 | 1,848 | 3 | 4 | 1.0000 | 0.9728 | 1.0000 | no clear difference |
 | cost | 5% | venn_abers_vor | venn_abers_vor_untuned | 0 | 0 | 0 | 0 | 4 | 1.0000 | 1.0000 | 1.0000 | no clear difference |
-| cost | 5% | venn_abers_vor | venn_abers_uncertainty_first | -87.319 | -206.41 | 41.3 | 2 | 4 | 0.5000 | 0.1910 | 1.0000 | no clear difference |
-| cost | 10% | venn_abers_vor | approve_all | 2.7143e+05 | 2.181e+05 | 3.2082e+05 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
-| cost | 10% | venn_abers_vor | raw_threshold_0.5 | 1.9506e+05 | 1.5112e+05 | 2.3555e+05 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
-| cost | 10% | venn_abers_vor | raw_threshold_tuned | 1.0841e+05 | 87,260 | 1.316e+05 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
-| cost | 10% | venn_abers_vor | raw_vor | 2,622.2 | -1,528.6 | 7,114.8 | 3 | 4 | 0.2500 | 0.3602 | 1.0000 | no clear difference |
-| cost | 10% | venn_abers_vor | raw_vor_untuned | 2,622.2 | -1,528.6 | 7,114.8 | 3 | 4 | 0.2500 | 0.3602 | 1.0000 | no clear difference |
-| cost | 10% | venn_abers_vor | platt_vor | -1,251 | -3,673.1 | 710.95 | 2 | 4 | 0.7500 | 0.4295 | 1.0000 | no clear difference |
-| cost | 10% | venn_abers_vor | isotonic_vor | 837.74 | -841.62 | 3,770.3 | 2 | 4 | 0.8750 | 0.9999 | 1.0000 | no clear difference |
-| cost | 10% | venn_abers_vor | venn_abers_vor_untuned | -91.46 | -407.87 | 257.39 | 1 | 4 | 0.6250 | 0.6614 | 1.0000 | no clear difference |
-| cost | 10% | venn_abers_vor | venn_abers_uncertainty_first | -447.82 | -1,519.2 | 173.36 | 0 | 4 | 1.0000 | 0.3728 | 1.0000 | no clear difference |
-| brier | n/a | venn_abers | raw | -0.00013816 | -0.00056908 | 0.00024873 | 2 | 4 | 0.7500 | 0.4728 | 1.0000 | no clear difference |
-| log_loss | n/a | venn_abers | raw | 0.0011806 | -0.00030433 | 0.0025364 | 3 | 4 | 0.5000 | 0.0811 | 0.4053 | no clear difference |
-| ece_15bin | n/a | venn_abers | raw | 0.0020042 | -0.0022715 | 0.0063071 | 3 | 4 | 0.6250 | n/a | n/a | no clear difference |
-| brier | n/a | venn_abers | platt | 3.2202e-05 | -4.8792e-05 | 0.00010506 | 3 | 4 | 0.3750 | 0.4307 | 1.0000 | no clear difference |
-| log_loss | n/a | venn_abers | platt | 0.00028007 | -0.00019136 | 0.00074159 | 3 | 4 | 0.2500 | 0.2638 | 1.0000 | no clear difference |
-| ece_15bin | n/a | venn_abers | platt | -0.0002977 | -0.0010406 | 0.00072056 | 1 | 4 | 0.3750 | n/a | n/a | no clear difference |
-| brier | n/a | venn_abers | isotonic | 5.8344e-06 | -6.8231e-06 | 1.7341e-05 | 3 | 4 | 0.3750 | 0.3947 | 1.0000 | no clear difference |
-| log_loss | n/a | venn_abers | isotonic | 0.00032039 | 8.4541e-05 | 0.00058276 | 4 | 4 | 0.1250 | 0.0104 | 0.0625 | no clear difference |
-| ece_15bin | n/a | venn_abers | isotonic | -4.6504e-05 | -0.00023313 | 0.00034685 | 2 | 4 | 0.5000 | n/a | n/a | no clear difference |
-| cost | 5% | adaptive_delay_7d | static | 1,812.3 | -915.93 | 5,031.6 | 2 | 4 | 0.5000 | 0.2956 | 1.0000 | no clear difference |
-| brier | n/a | adaptive_delay_7d | static | -6.743e-06 | -0.00026561 | 0.00020191 | 2 | 4 | 0.8750 | 0.9587 | 1.0000 | no clear difference |
-| log_loss | n/a | adaptive_delay_7d | static | 9.4985e-06 | -0.00059185 | 0.00052916 | 2 | 4 | 0.8750 | 0.9771 | 1.0000 | no clear difference |
-| ece_15bin | n/a | adaptive_delay_7d | static | 0.0025369 | -0.00026967 | 0.003518 | 3 | 4 | 1.0000 | n/a | n/a | no clear difference |
-| cost | 5% | adaptive_delay_14d | static | -1,347.2 | -3,529.7 | 1,133.8 | 1 | 4 | 0.3750 | 0.2479 | 1.0000 | no clear difference |
-| brier | n/a | adaptive_delay_14d | static | -8.9409e-05 | -0.00024998 | 4.1079e-05 | 1 | 4 | 0.3750 | 0.3224 | 1.0000 | no clear difference |
-| log_loss | n/a | adaptive_delay_14d | static | -5.9011e-05 | -0.00051116 | 0.00037124 | 1 | 4 | 0.6250 | 0.8213 | 1.0000 | no clear difference |
-| ece_15bin | n/a | adaptive_delay_14d | static | 0.0013627 | 5.8616e-05 | 0.0025216 | 2 | 4 | 0.8750 | n/a | n/a | adaptive_delay_14d better (interval only, not adjusted) |
-| cost | 5% | adaptive_delay_30d | static | 528.75 | -1,873.9 | 2,715.8 | 2 | 4 | 1.0000 | 0.6734 | 1.0000 | no clear difference |
-| brier | n/a | adaptive_delay_30d | static | -7.6649e-07 | -3.2166e-05 | 2.8515e-05 | 2 | 4 | 0.7500 | 0.9725 | 1.0000 | no clear difference |
-| log_loss | n/a | adaptive_delay_30d | static | 0.00015518 | -7.0682e-05 | 0.0004258 | 3 | 4 | 0.2500 | 0.3691 | 1.0000 | no clear difference |
-| ece_15bin | n/a | adaptive_delay_30d | static | 0.00022804 | -0.00046949 | 0.0008288 | 2 | 4 | 0.8750 | n/a | n/a | no clear difference |
+| cost | 5% | venn_abers_vor | venn_abers_uncertainty_first | -87 | -206 | 41 | 2 | 4 | 0.5000 | 0.1910 | 1.0000 | no clear difference |
+| cost | 10% | venn_abers_vor | approve_all | 271,434 | 218,100 | 320,820 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
+| cost | 10% | venn_abers_vor | raw_threshold_0.5 | 195,060 | 151,125 | 235,549 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
+| cost | 10% | venn_abers_vor | raw_threshold_tuned | 108,414 | 87,260 | 131,601 | 4 | 4 | 0.1250 | <0.0001 | 0.0003 | Venn-Abers + VoR better |
+| cost | 10% | venn_abers_vor | raw_vor | 2,622 | -1,529 | 7,115 | 3 | 4 | 0.2500 | 0.3602 | 1.0000 | no clear difference |
+| cost | 10% | venn_abers_vor | raw_vor_untuned | 2,622 | -1,529 | 7,115 | 3 | 4 | 0.2500 | 0.3602 | 1.0000 | no clear difference |
+| cost | 10% | venn_abers_vor | platt_vor | -1,251 | -3,673 | 711 | 2 | 4 | 0.7500 | 0.4295 | 1.0000 | no clear difference |
+| cost | 10% | venn_abers_vor | isotonic_vor | 838 | -842 | 3,770 | 2 | 4 | 0.8750 | 0.9999 | 1.0000 | no clear difference |
+| cost | 10% | venn_abers_vor | venn_abers_vor_untuned | -91 | -408 | 257 | 1 | 4 | 0.6250 | 0.6614 | 1.0000 | no clear difference |
+| cost | 10% | venn_abers_vor | venn_abers_uncertainty_first | -448 | -1,519 | 173 | 0 | 4 | 1.0000 | 0.3728 | 1.0000 | no clear difference |
+| brier | n/a | venn_abers | raw | -0.00014 | -0.00057 | 0.00025 | 2 | 4 | 0.7500 | 0.4728 | 1.0000 | no clear difference |
+| log_loss | n/a | venn_abers | raw | 0.00118 | -0.00030 | 0.00254 | 3 | 4 | 0.5000 | 0.0811 | 0.4053 | no clear difference |
+| ece_15bin | n/a | venn_abers | raw | 0.00200 | -0.00227 | 0.00631 | 3 | 4 | 0.6250 | n/a | n/a | no clear difference |
+| brier | n/a | venn_abers | platt | 0.00003 | -0.00005 | 0.00011 | 3 | 4 | 0.3750 | 0.4307 | 1.0000 | no clear difference |
+| log_loss | n/a | venn_abers | platt | 0.00028 | -0.00019 | 0.00074 | 3 | 4 | 0.2500 | 0.2638 | 1.0000 | no clear difference |
+| ece_15bin | n/a | venn_abers | platt | -0.00030 | -0.00104 | 0.00072 | 1 | 4 | 0.3750 | n/a | n/a | no clear difference |
+| brier | n/a | venn_abers | isotonic | 0.00001 | -0.00001 | 0.00002 | 3 | 4 | 0.3750 | 0.3947 | 1.0000 | no clear difference |
+| log_loss | n/a | venn_abers | isotonic | 0.00032 | 0.00008 | 0.00058 | 4 | 4 | 0.1250 | 0.0104 | 0.0625 | no clear difference |
+| ece_15bin | n/a | venn_abers | isotonic | -0.00005 | -0.00023 | 0.00035 | 2 | 4 | 0.5000 | n/a | n/a | no clear difference |
+| cost | 5% | adaptive_delay_7d | static | 1,812 | -916 | 5,032 | 2 | 4 | 0.5000 | 0.2956 | 1.0000 | no clear difference |
+| brier | n/a | adaptive_delay_7d | static | -0.00001 | -0.00027 | 0.00020 | 2 | 4 | 0.8750 | 0.9587 | 1.0000 | no clear difference |
+| log_loss | n/a | adaptive_delay_7d | static | 0.00001 | -0.00059 | 0.00053 | 2 | 4 | 0.8750 | 0.9771 | 1.0000 | no clear difference |
+| ece_15bin | n/a | adaptive_delay_7d | static | 0.00254 | -0.00027 | 0.00352 | 3 | 4 | 1.0000 | n/a | n/a | no clear difference |
+| cost | 5% | adaptive_delay_14d | static | -1,347 | -3,530 | 1,134 | 1 | 4 | 0.3750 | 0.2479 | 1.0000 | no clear difference |
+| brier | n/a | adaptive_delay_14d | static | -0.00009 | -0.00025 | 0.00004 | 1 | 4 | 0.3750 | 0.3224 | 1.0000 | no clear difference |
+| log_loss | n/a | adaptive_delay_14d | static | -0.00006 | -0.00051 | 0.00037 | 1 | 4 | 0.6250 | 0.8213 | 1.0000 | no clear difference |
+| ece_15bin | n/a | adaptive_delay_14d | static | 0.00136 | 0.00006 | 0.00252 | 2 | 4 | 0.8750 | n/a | n/a | adaptive_delay_14d better (interval only, not adjusted) |
+| cost | 5% | adaptive_delay_30d | static | 529 | -1,874 | 2,716 | 2 | 4 | 1.0000 | 0.6734 | 1.0000 | no clear difference |
+| brier | n/a | adaptive_delay_30d | static | -0.00000 | -0.00003 | 0.00003 | 2 | 4 | 0.7500 | 0.9725 | 1.0000 | no clear difference |
+| log_loss | n/a | adaptive_delay_30d | static | 0.00016 | -0.00007 | 0.00043 | 3 | 4 | 0.2500 | 0.3691 | 1.0000 | no clear difference |
+| ece_15bin | n/a | adaptive_delay_30d | static | 0.00023 | -0.00047 | 0.00083 | 2 | 4 | 0.8750 | n/a | n/a | no clear difference |
 
 ## How to read the uncertainty
 

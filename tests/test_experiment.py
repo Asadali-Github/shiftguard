@@ -10,7 +10,7 @@ from scripts import run_experiment
 from shiftguard import config
 from shiftguard.data import METADATA, CategoryEncoder, feature_columns, load_mart
 
-FAST = {"num_leaves": 7, "min_data_in_leaf": 20, "num_threads": 2}
+FAST = config.DEMO_LGBM_PARAMS
 
 
 @pytest.fixture(scope="module")

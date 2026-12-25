@@ -33,6 +33,7 @@ from shiftguard.data import (
 )
 from shiftguard.model import gain_importance, train_model
 from shiftguard.recalibration import adaptive_venn_abers
+from shiftguard.serving import ServingBundle, policy_settings
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -606,7 +607,9 @@ def run(db_path: Path, out_dir: Path, artifact_dir: Path | None, params: dict | 
         "feature_importance": importance.head(50),
     }
     for name, table in tables.items():
-        table.to_csv(out_dir / f"{name}.csv", index=False, float_format="%.6g", lineterminator="\n")
+        table.to_csv(
+            out_dir / f"{name}.csv", index=False, float_format="%.10g", lineterminator="\n"
+        )
     info_text = json.dumps(run_info, indent=2) + "\n"
     (out_dir / "run_info.json").write_text(info_text, encoding="utf-8", newline="\n")
     log("Charts and report (both read the CSVs just written)")
@@ -614,11 +617,18 @@ def run(db_path: Path, out_dir: Path, artifact_dir: Path | None, params: dict | 
     report.write_report(out_dir)
 
     if artifact_dir:
-        artifact_dir.mkdir(parents=True, exist_ok=True)
-        model.save_model(str(artifact_dir / "lightgbm_model.txt"))
-        pd.DataFrame({"score": cal_score, "y": cal_y}).to_parquet(
-            ROOT / "data" / "processed" / "calibration_scores.parquet", index=False
-        )
+        log("Saving the serving bundle")
+        multipliers = {b: chosen[b, PRIMARY].block_multiplier for b in config.HEADLINE_BUDGETS}
+        ServingBundle(
+            model=model,
+            encoder=encoder,
+            features=feature_columns(frame),
+            calibrator=calibrators["venn_abers"],
+            conformal=ConformalClassifier(config.PRIMARY_ALPHA, mondrian=True).fit(cal.raw, cal.y),
+            policies=policy_settings(val.probs["venn_abers"], val.amount, val.week, multipliers),
+            score_reference=np.quantile(cal.raw, np.linspace(0, 1, 1001)),
+            synthetic=not is_real,
+        ).save(artifact_dir)
     log(f"Done in {time.time() - started:.0f} s")
     return tables
 
@@ -629,7 +639,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=ROOT / "results")
     args = parser.parse_args()
     is_default = args.out.resolve() == (ROOT / "results").resolve()
-    run(args.db, args.out, ROOT / "artifacts" if is_default else None)
+    run(args.db, args.out, ROOT / "artifacts" / "full" if is_default else None)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!uv.lock
+!LICENSE
+!src
+!api
+!artifacts/demo
+!results/drift_monitoring_windows.csv
+**/__pycache__

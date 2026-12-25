@@ -48,6 +48,12 @@ def write_report(out: Path) -> Path:
     tests = read("paired_tests")
     tests["reading"] = tests.apply(_verdict, axis=1)
     primary = tests[tests["family"] == "primary"].iloc[0]
+    numbers = ["difference_b_minus_a", "ci_low", "ci_high"]
+    shown = [
+        [format(row[c], ",.0f" if row["metric"] == "cost" else ".5f") for c in numbers]
+        for _, row in tests.iterrows()
+    ]
+    tests[numbers] = pd.DataFrame(shown, index=tests.index, columns=numbers)
     windows = read("drift_monitoring_windows")
     recalibration = read("adaptive_recalibration")
 
@@ -56,9 +62,9 @@ def write_report(out: Path) -> Path:
         "budget": ".0%",
         "strategy_a": "",
         "strategy_b": "",
-        "difference_b_minus_a": ",.5g",
-        "ci_low": ",.5g",
-        "ci_high": ",.5g",
+        "difference_b_minus_a": "",
+        "ci_low": "",
+        "ci_high": "",
         "windows_a_better": "d",
         "windows_total": "d",
         "p_weekly_exact": ".4f",

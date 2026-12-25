@@ -59,6 +59,14 @@ class VennAbersCalibrator:
             self.model_.fit(_two_columns(score), np.asarray(y, dtype=float))
         return self
 
+    @classmethod
+    def from_arrays(cls, p0: np.ndarray, p1: np.ndarray, c: np.ndarray) -> "VennAbersCalibrator":
+        """Rebuild a fitted calibrator from saved arrays, so serving needs no pickle files."""
+        out = cls()
+        out.model_ = VennAbers()
+        out.model_.p0_, out.model_.p1_, out.model_.c_ = p0, p1, c
+        return out
+
     def predict_interval(self, score: np.ndarray) -> VennAbersOutput:
         p, bounds = self.model_.predict_proba(_two_columns(score))
         return VennAbersOutput(p=p[:, 1], p0=bounds[:, 0], p1=bounds[:, 1])

@@ -31,6 +31,13 @@ def break_even_probability(amount: np.ndarray) -> np.ndarray:
     return cost / (cost + amount)
 
 
+def value_of_review(p: np.ndarray, amount: np.ndarray, block_multiplier: float = 1.0) -> np.ndarray:
+    """Expected money saved by a review instead of the automatic action (can be negative)."""
+    block = p > block_multiplier * break_even_probability(amount)
+    expected_loss = np.where(block, (1 - p) * false_positive_cost(amount), p * amount)
+    return expected_loss - config.REVIEW_COST
+
+
 def decide(
     p: np.ndarray,
     amount: np.ndarray,
@@ -41,16 +48,15 @@ def decide(
 ) -> np.ndarray:
     """Choose one action per row, escalating at most floor(budget * n) rows in each window."""
     block = p > block_multiplier * break_even_probability(amount)
-    expected_loss = np.where(block, (1 - p) * false_positive_cost(amount), p * amount)
-    value_of_review = expected_loss - config.REVIEW_COST
+    value = value_of_review(p, amount, block_multiplier)
     first = np.zeros(len(p), dtype=bool) if uncertain is None else uncertain
 
     actions = np.where(block, BLOCK, APPROVE)
     for w in np.unique(window):
         rows = np.flatnonzero(window == w)
         capacity = int(np.floor(budget * len(rows) + 1e-9))
-        worthwhile = rows[value_of_review[rows] > 0]
-        order = np.lexsort((-value_of_review[worthwhile], ~first[worthwhile]))
+        worthwhile = rows[value[rows] > 0]
+        order = np.lexsort((-value[worthwhile], ~first[worthwhile]))
         actions[worthwhile[order[:capacity]]] = ESCALATE
     return actions
 

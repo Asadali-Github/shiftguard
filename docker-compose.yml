@@ -1,0 +1,16 @@
+# Starts the API with the committed synthetic demo bundle.
+# For the real model: run scripts/run_experiment.py, uncomment the bundle volume below and set
+# SHIFTGUARD_DEMO_MODE to "0".
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      SHIFTGUARD_DEMO_MODE: "1"
+    volumes:
+      - telemetry:/app/data/processed
+      # - ./artifacts/full:/app/artifacts/full:ro
+
+volumes:
+  telemetry:

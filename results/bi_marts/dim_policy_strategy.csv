@@ -1,0 +1,11 @@
+strategy_key,strategy,strategy_label,probability_source,block_rule,uses_analyst_review,is_primary,is_primary_comparator
+1,approve_all,Approve all,none,none,False,False,False
+2,raw_threshold_0.5,Raw score > 0.5,raw,fixed 0.5,False,False,False
+3,raw_threshold_tuned,"Raw score, tuned threshold",raw,tuned fixed threshold,False,False,False
+4,raw_vor,Uncalibrated + VoR,raw,tuned amount-aware,True,False,True
+5,raw_vor_untuned,Uncalibrated + VoR (untuned),raw,break-even amount-aware,True,False,False
+6,platt_vor,Platt + VoR,platt,tuned amount-aware,True,False,False
+7,isotonic_vor,Isotonic + VoR,isotonic,tuned amount-aware,True,False,False
+8,venn_abers_vor,Venn-Abers + VoR,venn_abers,tuned amount-aware,True,True,False
+9,venn_abers_vor_untuned,Venn-Abers + VoR (untuned),venn_abers,break-even amount-aware,True,False,False
+10,venn_abers_uncertainty_first,"Venn-Abers + VoR, uncertain first",venn_abers,tuned amount-aware,True,False,False

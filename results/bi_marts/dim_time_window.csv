@@ -1,0 +1,6 @@
+window_key,window,transactions,fraud_transactions,fraud_rate,days_covered,partial_week,split,window_label,start_transaction_dt
+0,validation,75560,2617,0.03463472737,27.29819444,False,validation,Validation,11093842
+1,test_w0,19680,536,0.02723577236,6.999803241,False,test,Test week 0,13452433
+2,test_w1,21074,744,0.03530416627,6.999652778,False,test,Test week 1,14057233
+3,test_w2,19812,732,0.03694730466,6.999189815,False,test,Test week 2,14662033
+4,test_w3,16289,670,0.04113205231,6.299826389,True,test,Test week 3,15266833

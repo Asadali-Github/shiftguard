@@ -16,7 +16,12 @@ def _table(frame: pd.DataFrame, formats: dict[str, str]) -> str:
         cells = []
         for column, spec in formats.items():
             value = row[column]
-            cells.append("n/a" if pd.isna(value) else format(value, spec) if spec else str(value))
+            if pd.isna(value):
+                cells.append("n/a")
+            elif column.startswith("p_") and value < 1e-4:
+                cells.append("<0.0001")
+            else:
+                cells.append(format(value, spec) if spec else str(value))
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
@@ -27,7 +32,7 @@ def _verdict(row: pd.Series) -> str:
     excludes_zero = row["ci_low"] > 0 or row["ci_high"] < 0
     if not excludes_zero or row["p_holm"] >= 0.05:
         return "no clear difference"
-    suffix = " (interval only)" if pd.isna(row["p_holm"]) else ""
+    suffix = " (interval only, not adjusted)" if pd.isna(row["p_holm"]) else ""
     return f"{LABELS.get(better, better)} better{suffix}"
 
 

@@ -1,0 +1,21 @@
+{
+  "synthetic_data": false,
+  "n_rows": 590540,
+  "n_features": 466,
+  "n_train_fit_rows": 316349,
+  "n_train_early_stopping_rows": 37662,
+  "best_iteration": 263,
+  "raw_threshold_tuned": 0.06,
+  "test_days": 28,
+  "bootstrap_reps": 2000,
+  "bootstrap_block_days": 3,
+  "seed": 20260101,
+  "versions": {
+    "lightgbm": "4.7.0",
+    "venn-abers": "1.5.4",
+    "scikit-learn": "1.10.0",
+    "duckdb": "2.0.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  }
+}

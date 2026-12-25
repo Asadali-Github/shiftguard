@@ -114,7 +114,7 @@ def policy_savings(out: Path):
     ax.errorbar(value, y, xerr=error, fmt="none", ecolor=INK, elinewidth=1.2, capsize=3)
     right = d["net_savings_ci_high"].max() / 1000
     for yi, v in zip(y, value, strict=True):
-        ax.text(right * 1.03, yi, f"${v:,.0f}k", va="center", color=INK)
+        ax.text(right * 1.03, yi, f"${v:,.1f}k", va="center", color=INK)
     ax.set_yticks(y, [LABELS[s] for s in d["strategy"]], color=INK)
     ax.set(xlabel="Net saving vs approving everything, thousand USD (assumed cost matrix)")
     ax.set_xlim(min(0, d["net_savings_ci_low"].min() / 1000), right * 1.15)
@@ -165,7 +165,7 @@ def conformal_coverage(out: Path):
         ax.set_xticks(rows.index, _week_labels(rows["window"], partial))
         ax.set_title(title, fontsize=11)
     axes[0].set(ylim=(0, 1.03), ylabel="Empirical coverage")
-    axes[0].legend(loc="lower left")
+    axes[0].legend(loc="center left")
     fig.suptitle(
         "90% conformal coverage by class over time (dashed line = target)",
         x=0.07, ha="left", y=1.02, fontweight="bold", color=INK,
@@ -208,7 +208,7 @@ def venn_abers_width(out: Path):
     for ax, (column, title) in zip(axes, panels.items(), strict=True):
         ax.bar(x, d[column], width=0.55, color=BLUE)
         for xi, v in zip(x, d[column], strict=True):
-            ax.text(xi, v, f"{v:.4f}", ha="center", va="bottom", color=INK, fontsize=9)
+            ax.text(xi, v, f"{v:.5f}", ha="center", va="bottom", color=INK, fontsize=9)
         ax.set_xticks(x, _week_labels(d["window"], d["partial_week"]))
         ax.grid(axis="x", visible=False)
         ax.set_title(title, fontsize=11)

@@ -1,0 +1,23 @@
+name: shiftguard
+version: "0.1.0"
+config-version: 2
+profile: shiftguard
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  # Chronological split fractions of the TransactionDT span (docs/SPEC.md section c)
+  train_end: 0.55
+  calibration_end: 0.70
+  validation_end: 0.85
+
+models:
+  shiftguard:
+    +materialized: table

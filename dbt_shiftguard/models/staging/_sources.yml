@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: ieee_cis
+    description: >
+      IEEE-CIS Fraud Detection training files (Kaggle, Vesta Corporation). Read as text and
+      cast explicitly in staging. The `ci` target reads a synthetic fixture with the same columns.
+    config:
+      external_location: "read_csv('{{ env_var('SHIFTGUARD_RAW_DIR', 'tests/fixtures/ci_raw' if target.name == 'ci' else 'data/raw') }}/{name}.csv', header=true, all_varchar=true)"
+    tables:
+      - name: train_transaction
+      - name: train_identity

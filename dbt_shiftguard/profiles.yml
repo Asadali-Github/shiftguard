@@ -1,0 +1,18 @@
+# Run from the repository root:
+#   uv run dbt build --project-dir dbt_shiftguard --profiles-dir dbt_shiftguard --target ci
+# `ci` reads the tiny synthetic fixture; `full` reads the real Kaggle CSVs in data/raw/.
+shiftguard:
+  target: full
+  outputs:
+    full:
+      type: duckdb
+      path: "{{ env_var('SHIFTGUARD_DB_PATH', 'data/processed/shiftguard.duckdb') }}"
+      threads: 2
+      settings:
+        memory_limit: "10GB"
+        threads: 8
+        preserve_insertion_order: false
+    ci:
+      type: duckdb
+      path: "{{ env_var('SHIFTGUARD_DB_PATH', 'data/processed/shiftguard_ci.duckdb') }}"
+      threads: 2

@@ -281,3 +281,32 @@ A milestone is complete only when **every** gate passes and the evidence is comm
 | **M5** | Model card, executive README & freeze tag | `docs/MODEL_CARD.md` and `README.md` match `results/*.csv` verbatim with verified relative chart paths and cold-clone quickstart; `ruff`, `pytest`, and CI dbt build pass; annotated tag `v1.0-freeze` created. |
 | **M6** | Pre-push security audit & GitHub publish | Clean `git status`, zero secrets/raw CSVs/`.duckdb`/files >10 MB in tracked files or full git history, zero hardcoded local home-directory paths, repo pushed to `Asadali-Github/shiftguard` with `v1.0-freeze` GitHub Release and topics. |
 | **M7** | Independent post-push audit & cold-clone verification | All 6 audit areas pass (Security & Hygiene, Freeze & GitHub Metadata + green CI, README & Visual Rendering, Cross-Artifact Numerical Consistency, Cold-Clone Reproducibility, Remediation). |
+
+---
+
+## (i) Analysis plan, fixed before the first real M2 run
+
+Added at M2 and committed before any model was scored on the real OOT Drift Test.
+
+- **Primary comparison (one):** realised cost of Venn-Abers + VoR against Uncalibrated + VoR at
+  the 5% review budget. Everything else is secondary and Holm-adjusted within its family.
+- **Tuned on OOT Validation only:** a multiplier on the break-even block threshold
+  (0.6, 0.8, 1.0, 1.25, 1.5, 2.0; ties go to 1.0), the conformal alpha of the uncertainty variant
+  (0.05, 0.10, 0.20), and one fixed threshold for the no-review raw-score baseline. Every
+  VoR strategy, including the uncalibrated one, gets the same search.
+- **Uncertainty variant:** exact VoR ties almost never happen with real amounts, so "priority
+  ahead of ties" is implemented as: rows with VoR > 0 whose Venn-Abers interval straddles the
+  break-even point, or whose Mondrian conformal set is {0, 1}, are escalated first.
+- **LightGBM:** fixed hyperparameters, no class re-weighting (that would make the uncalibrated
+  baseline look artificially bad). Early stopping on the last 10% of Train by time; no refit.
+- **Drift references:** Train for features, Calibration for scores. Monitored features are the
+  30 numeric features with the highest gain, plus the transaction amount.
+- **Delayed-label recalibration arm:** the only arm fitted on rows after Calibration. At the start
+  of each test week, Venn-Abers is refitted on scores whose labels are at least 14 days old (7
+  and 30 days as sensitivity), over a trailing window as long as the Calibration split. The
+  model and the policy parameters stay frozen.
+- **Uncertainty:** circular 3-day block bootstrap over test days (2,000 resamples) and paired
+  sign-flip tests on daily totals. Exact weekly sign-flip p-values are also reported, but with
+  four windows they cannot go below 0.125.
+- **A difference is called clear** only if its 95% interval excludes zero and its Holm-adjusted
+  daily p-value is below 0.05. ECE has no daily total, so it is judged on its interval only.

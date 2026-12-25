@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "tests" / "fixtures" / "ci_raw"
 N_ROWS = 1600
 N_CARDS = 60
-SPAN_SECONDS = 100 * 86400
+SPAN_SECONDS = 182 * 86400  # same length as the real data
 
 
 def build_fixture(seed: int = 7) -> tuple[pd.DataFrame, pd.DataFrame]:

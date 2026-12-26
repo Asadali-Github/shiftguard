@@ -1,0 +1,15 @@
+relationship 8a3cac16-6558-5e23-a703-64ddbc3a25fe
+	fromColumn: fact_window_performance.window_key
+	toColumn: dim_time_window.window_key
+
+relationship d941e8c4-a0c3-57ff-94af-7502059126f9
+	fromColumn: fact_drift_telemetry.window_key
+	toColumn: dim_time_window.window_key
+
+relationship 9e3379c0-9ea6-55e1-ab9f-d161658a9c62
+	fromColumn: fact_window_performance.strategy_key
+	toColumn: dim_policy_strategy.strategy_key
+
+relationship 00164975-4e1c-517e-b969-224270870e5d
+	fromColumn: fact_budget_frontier.strategy_key
+	toColumn: dim_policy_strategy.strategy_key

@@ -1,0 +1,47 @@
+table fact_drift_telemetry
+	lineageTag: 23f3ebb5-3965-5614-a349-6d595f4606f3
+
+	column window_key
+		dataType: int64
+		lineageTag: 03522b83-3b1e-500e-b3e8-2c3c66b6dbae
+		summarizeBy: none
+		sourceColumn: window_key
+
+	column entity_type
+		dataType: string
+		lineageTag: 10c721e6-210d-551c-aab9-84b9be44695c
+		summarizeBy: none
+		sourceColumn: entity_type
+
+	column entity
+		dataType: string
+		lineageTag: d88b0b29-cbab-5dd9-9d9c-52f3d63304f2
+		summarizeBy: none
+		sourceColumn: entity
+
+	column metric
+		dataType: string
+		lineageTag: b5a15a3f-e2a0-5f0f-98e1-2f716dbb6c40
+		summarizeBy: none
+		sourceColumn: metric
+
+	column value
+		dataType: double
+		lineageTag: 97532223-a9a2-526e-9ec8-062df06b5494
+		summarizeBy: none
+		sourceColumn: value
+
+	partition fact_drift_telemetry = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(MartFolder & "fact_drift_telemetry.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				    {"window_key", Int64.Type}, {"entity_type", type text}, {"entity", type text},
+				    {"metric", type text}, {"value", type number}}, "en-US")
+				in
+				    Typed

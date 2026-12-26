@@ -1,0 +1,83 @@
+table dim_time_window
+	lineageTag: 9ee2f068-56ea-5e0b-bf0a-e10e822868c7
+
+	column window_key
+		dataType: int64
+		lineageTag: ae1db7ea-ab23-51fe-a7ef-126fd81e4bf8
+		summarizeBy: none
+		sourceColumn: window_key
+
+	column window
+		dataType: string
+		lineageTag: 618ab46b-e3d3-5076-af3b-7aa53c0a73a6
+		summarizeBy: none
+		sourceColumn: window
+
+	column transactions
+		dataType: int64
+		lineageTag: 95e2edc2-0e9c-5f2c-ad63-fe81b43d77bb
+		summarizeBy: none
+		sourceColumn: transactions
+
+	column fraud_transactions
+		dataType: int64
+		lineageTag: b1c29ea4-d026-575d-9ab9-48e46031b737
+		summarizeBy: none
+		sourceColumn: fraud_transactions
+
+	column fraud_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: d8ab3556-fab1-5672-bec9-fca3cb70a863
+		summarizeBy: none
+		sourceColumn: fraud_rate
+
+	column days_covered
+		dataType: double
+		formatString: 0.0
+		lineageTag: f4dce923-3a61-53e5-99e0-253dd7206152
+		summarizeBy: none
+		sourceColumn: days_covered
+
+	column partial_week
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 51fe84f2-d676-526d-a890-4830a65bc2de
+		summarizeBy: none
+		sourceColumn: partial_week
+
+	column split
+		dataType: string
+		lineageTag: 82ba578c-790d-52b2-a7fe-bff54b1011f4
+		summarizeBy: none
+		sourceColumn: split
+
+	column window_label
+		dataType: string
+		lineageTag: 0aca394c-cd91-5d90-b65d-5a42aea72694
+		summarizeBy: none
+		sourceColumn: window_label
+		sortByColumn: window_key
+
+	column start_transaction_dt
+		dataType: int64
+		lineageTag: d36a0301-a0e5-5c2c-aa94-26ffd73f259f
+		summarizeBy: none
+		sourceColumn: start_transaction_dt
+
+	partition dim_time_window = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(MartFolder & "dim_time_window.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				    {"window_key", Int64.Type}, {"window", type text}, {"transactions", Int64.Type},
+				    {"fraud_transactions", Int64.Type}, {"fraud_rate", type number},
+				    {"days_covered", type number}, {"partial_week", type logical}, {"split", type text},
+				    {"window_label", type text}, {"start_transaction_dt", Int64.Type}}, "en-US")
+				in
+				    Typed

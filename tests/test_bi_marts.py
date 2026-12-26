@@ -10,6 +10,7 @@ from scripts.export_bi_marts import MAX_BYTES, ROOT, build_marts
 
 RESULTS = ROOT / "results"
 MARTS = RESULTS / "bi_marts"
+PROJECT = ROOT / "bi" / "ShiftGuard.SemanticModel" / "definition"
 SPEC = (ROOT / "bi" / "POWERBI_DASHBOARD_SPEC.md").read_text(encoding="utf-8")
 
 
@@ -73,3 +74,31 @@ def test_spec_filter_values_exist(marts):
     for column in ("entity_type", "metric", "entity"):
         for value in re.findall(rf'fact_drift_telemetry\[{column}\] = "(\w+)"', SPEC):
             assert value in set(drift[column])
+
+
+def test_power_bi_project_uses_the_documented_measures():
+    model = (PROJECT / "tables" / "Key Measures.tmdl").read_text(encoding="utf-8")
+    blocks = "\n\n".join(re.findall(r"```dax\n(.*?)```", SPEC, re.DOTALL))
+    documented = dict(re.findall(r"^(\S.*?) =\s(.*?)(?=\n\n|\Z)", blocks, re.DOTALL | re.MULTILINE))
+    built = dict(
+        re.findall(r"\tmeasure '(.+?)' =\n(.*?)\n\t\t(?:formatString|lineageTag)", model, re.DOTALL)
+    )
+    assert len(built) == 22
+    assert {k: v.split() for k, v in built.items()} == {k: v.split() for k, v in documented.items()}
+
+
+def test_power_bi_project_has_no_local_path():
+    expression = (PROJECT / "expressions.tmdl").read_text(encoding="utf-8")
+    assert r'"C:\path\to\shiftguard\results\bi_marts\"' in expression
+    for path in (ROOT / "bi").rglob("*"):
+        if path.is_file() and path.suffix != ".png" and ".pbi" not in path.parts:
+            assert not re.search(r"[A-Za-z]:\\+Users", path.read_text(encoding="utf-8")), path
+
+
+def test_power_bi_interval_text_matches_the_paired_test():
+    page = ROOT / "bi/ShiftGuard.Report/definition/pages/executive/visuals/primary_text"
+    tests = pd.read_csv(RESULTS / "paired_tests.csv")
+    row = tests[(tests["family"] == "primary") & (tests["metric"] == "cost")].iloc[0]
+    assert row["budget"] == 0.05
+    expected = f"interval is -${-row['ci_low']:,.0f} to ${row['ci_high']:,.0f}. It includes zero"
+    assert expected in (page / "visual.json").read_text(encoding="utf-8")

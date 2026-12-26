@@ -237,7 +237,7 @@ ShiftGuard/
 ├── api/                   FastAPI service (`main.py`), schemas, telemetry writer
 ├── scripts/               CLI entry points (seed CI fixture, train/evaluate, export BI marts)
 ├── tests/                 pytest suite; synthetic fixtures live ONLY here
-├── bi/                    `POWERBI_DASHBOARD_SPEC.md` (star schema, Power Query steps, DAX measures, 3-page layout)
+├── bi/                    `ShiftGuard.pbip` project, screenshots, `POWERBI_DASHBOARD_SPEC.md` (star schema, Power Query steps, DAX measures, 3-page layout)
 ├── docs/                  `SPEC.md` (this file), `MODEL_CARD.md`
 ├── results/               Committed, small, reproducible outputs (metrics CSVs, PNG charts, `bi_marts/*.csv`)
 ├── data/raw/              (gitignored) Kaggle CSVs (`train_transaction.csv`, `train_identity.csv`)

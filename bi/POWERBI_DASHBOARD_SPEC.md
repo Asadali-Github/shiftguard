@@ -1,11 +1,20 @@
-# Power BI dashboard specification
+# Power BI dashboard
 
-A build guide for a 3-page executive report on the ShiftGuard results. The data is the five CSV
+![Executive summary page in Power BI Desktop](images/executive_summary.png)
+
+A 3-page executive report on the ShiftGuard results. The data is the five CSV
 files in [`results/bi_marts/`](../results/bi_marts/), written by `scripts/export_bi_marts.py` from
 the real IEEE-CIS run.
 
-**Status:** this is a specification. No `.pbix` file is included, and the DAX has been checked for
-valid table and column names (`tests/test_bi_marts.py`) but not run inside Power BI Desktop.
+**Status:** built and run in Power BI Desktop 2.161 (December 2026). All 22 measures were compared
+with the published CSVs in `results/` and match them.
+
+**To open it:** open `ShiftGuard.pbip` in Power BI Desktop, choose **Transform data > Edit
+parameters**, set `MartFolder` to the full path of your `results/bi_marts` folder ending with a path
+separator, then apply the change and refresh. The project ships without data, so visuals are blank
+until then. If you save it, do not commit your own folder path.
+
+The rest of this page explains how it is built, so it can also be recreated by hand.
 
 Money values are USD under the assumed cost matrix in [`docs/SPEC.md`](../docs/SPEC.md), not
 measured business savings.
@@ -85,7 +94,8 @@ The `"en-US"` locale matters: it makes decimal points parse correctly on any mac
 
 ## 3. DAX measures
 
-Create a blank table called `Measures` and paste these in.
+Create a blank table called `Key Measures` and paste these in. Do not call it `Measures`: with that
+name, Power BI Desktop 2.161 hung while opening the project.
 
 ### Cost
 
@@ -231,8 +241,12 @@ The interval columns are filled only for the 2%, 5% and 10% budgets.
 - **Line chart:** `fact_budget_frontier[budget]` by Frontier Cost per 1,000, one line each for
   Uncalibrated, Platt and Venn-Abers with VoR, plus the tuned threshold as a dashed line.
 - **Stacked column:** `window_label` by missed fraud loss, false block cost and review cost.
-- **Matrix:** `window_label` by Escalation Rate, Block Rate and Total Cost. Mark partial weeks using
+- **Table:** `window_label` by Escalation Rate, Block Rate and Total Cost. Mark partial weeks using
   `dim_time_window[partial_week]`.
+- **Slicers:** the same two as page 1, kept in sync. Without them, the weekly visuals would add up
+  every strategy and budget. Turn off the strategy slicer's effect on the line chart.
+
+![Analyst capacity page](images/analyst_capacity.png)
 
 ### Page 3: Drift and calibration health
 - **Cards:** Drift Status, Max Feature PSI, Features Above PSI 0.2, Score PSI.
@@ -240,6 +254,8 @@ The interval columns are filled only for the 2%, 5% and 10% budgets.
 - **Heatmap matrix:** `fact_drift_telemetry[entity]` by `window_label`, value Max Feature PSI, with a
   single-hue colour scale (white to blue).
 - **Line chart:** `window_label` by Fraud Coverage (Class-Conditional), with a constant line at 0.90.
+
+![Drift and calibration page](images/drift_and_calibration.png)
 
 ## 5. Checks after building
 

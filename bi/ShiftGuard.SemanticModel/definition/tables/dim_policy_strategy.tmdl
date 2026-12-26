@@ -1,0 +1,70 @@
+table dim_policy_strategy
+	lineageTag: b43c48d6-c6ed-5ac3-bc32-b79d6bdbc032
+
+	column strategy_key
+		dataType: int64
+		lineageTag: b3d376c4-e2e4-5131-b00a-4b9ac13887e4
+		summarizeBy: none
+		sourceColumn: strategy_key
+
+	column strategy
+		dataType: string
+		lineageTag: 71be792e-87d4-595a-8bc2-546fd61e96f5
+		summarizeBy: none
+		sourceColumn: strategy
+
+	column strategy_label
+		dataType: string
+		lineageTag: 2a99db46-c32a-5b01-b385-018e004eb141
+		summarizeBy: none
+		sourceColumn: strategy_label
+
+	column probability_source
+		dataType: string
+		lineageTag: efcf5f68-986e-50dd-bdf7-da8b499e4325
+		summarizeBy: none
+		sourceColumn: probability_source
+
+	column block_rule
+		dataType: string
+		lineageTag: fa3167b5-e219-543a-8252-6293594bdbba
+		summarizeBy: none
+		sourceColumn: block_rule
+
+	column uses_analyst_review
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8d749869-0402-5ea1-aeb8-9cf157b3b1c4
+		summarizeBy: none
+		sourceColumn: uses_analyst_review
+
+	column is_primary
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 24601c75-9847-5e3b-a962-e42b83541ae6
+		summarizeBy: none
+		sourceColumn: is_primary
+
+	column is_primary_comparator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: df1b4280-fea5-5d16-82e5-2ca5160012be
+		summarizeBy: none
+		sourceColumn: is_primary_comparator
+
+	partition dim_policy_strategy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(MartFolder & "dim_policy_strategy.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {
+				    {"strategy_key", Int64.Type}, {"strategy", type text}, {"strategy_label", type text},
+				    {"probability_source", type text}, {"block_rule", type text},
+				    {"uses_analyst_review", type logical}, {"is_primary", type logical},
+				    {"is_primary_comparator", type logical}}, "en-US")
+				in
+				    Typed

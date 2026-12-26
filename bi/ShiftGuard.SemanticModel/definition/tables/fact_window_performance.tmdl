@@ -1,0 +1,109 @@
+table fact_window_performance
+	lineageTag: 40cf6713-3768-5df1-a5b7-bd7ee7767d13
+
+	column window_key
+		dataType: double
+		lineageTag: c59c532e-2623-5d1d-b4b8-892848778f61
+		summarizeBy: none
+		sourceColumn: window_key
+
+	column strategy_key
+		dataType: double
+		lineageTag: 919285fc-9a73-50f1-a67c-0c2a9099b29a
+		summarizeBy: none
+		sourceColumn: strategy_key
+
+	column budget
+		dataType: double
+		formatString: 0%
+		lineageTag: bf2eebd5-4e42-5597-9131-7feba9681cbc
+		summarizeBy: none
+		sourceColumn: budget
+
+	column transactions
+		dataType: double
+		lineageTag: 32cc11c2-fe3c-52e6-868c-af54b61016c7
+		summarizeBy: none
+		sourceColumn: transactions
+
+	column total_cost
+		dataType: double
+		formatString: \$#,0
+		lineageTag: e040433a-f1c3-52fa-8d09-7878ec708a0a
+		summarizeBy: none
+		sourceColumn: total_cost
+
+	column net_savings_vs_approve_all
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 7faa5b4b-3fa1-54ff-a546-6460cf872e47
+		summarizeBy: none
+		sourceColumn: net_savings_vs_approve_all
+
+	column missed_fraud_loss
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 449613b0-ca6d-5810-b07d-4eeedad30870
+		summarizeBy: none
+		sourceColumn: missed_fraud_loss
+
+	column false_block_cost
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 4e4815ff-849b-53b8-a60a-31950cfdff3d
+		summarizeBy: none
+		sourceColumn: false_block_cost
+
+	column review_cost
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 798933e1-9382-53a3-af56-86c98ecc7d90
+		summarizeBy: none
+		sourceColumn: review_cost
+
+	column approve_rate
+		dataType: double
+		lineageTag: ed7befb9-a8f6-5b7a-9ad0-e34062771aa7
+		summarizeBy: none
+		sourceColumn: approve_rate
+
+	column block_rate
+		dataType: double
+		lineageTag: 3754cd82-4086-58a4-87a1-117e864a6c16
+		summarizeBy: none
+		sourceColumn: block_rate
+
+	column escalate_rate
+		dataType: double
+		lineageTag: 08dae0ca-45d9-510a-91a1-65b00f53e0de
+		summarizeBy: none
+		sourceColumn: escalate_rate
+
+	column fraud_caught_rate
+		dataType: double
+		lineageTag: b6ff13bd-a49c-53c8-bdd7-9af4d1a10b92
+		summarizeBy: none
+		sourceColumn: fraud_caught_rate
+
+	column false_block_rate
+		dataType: double
+		lineageTag: 343e79d7-ad1a-5f55-a2cc-84b16afd134f
+		summarizeBy: none
+		sourceColumn: false_block_rate
+
+	partition fact_window_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(MartFolder & "fact_window_performance.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(
+				        Headers,
+				        List.Transform(Table.ColumnNames(Headers), each {_, type number}),
+				        "en-US"
+				    )
+				in
+				    Typed

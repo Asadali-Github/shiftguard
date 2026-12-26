@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ShiftGuard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d18684c6-c04c-54da-87b6-4f50b4804818"
+  }
+}

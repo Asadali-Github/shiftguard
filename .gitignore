@@ -16,6 +16,10 @@ data/processed/*
 artifacts/*
 !artifacts/demo/
 
+# Power BI local cache and settings (hold data and machine details)
+**/.pbi/
+*.pbix
+
 # Experiment tracking
 mlruns/
 

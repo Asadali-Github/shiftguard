@@ -1,0 +1,167 @@
+table 'Key Measures'
+	lineageTag: 4a3d2867-47f7-5750-a8db-199c44ac9f89
+
+	measure 'Total Cost' =
+			SUM ( fact_window_performance[total_cost] )
+		formatString: \$#,0
+		lineageTag: 2418402c-e822-5fea-95d9-1daaa23be948
+
+	measure 'Net Savings' =
+			SUM ( fact_window_performance[net_savings_vs_approve_all] )
+		formatString: \$#,0
+		lineageTag: 17fa80dc-169c-554d-a37e-c39e9611849e
+
+	measure 'Approve-All Loss' =
+			[Total Cost] + [Net Savings]
+		formatString: \$#,0
+		lineageTag: aea430c1-d60b-5357-b969-7cdd79005371
+
+	measure 'Savings % of Fraud Loss' =
+			DIVIDE ( [Net Savings], [Approve-All Loss] )
+		formatString: 0.0%
+		lineageTag: 35a5c01d-76db-57b7-b580-12f07ff389f5
+
+	measure 'Transactions' =
+			SUM ( fact_window_performance[transactions] )
+		formatString: #,0
+		lineageTag: 18d3be6b-460b-54c8-949d-bbdb2d6b868e
+
+	measure 'Cost per 1,000 Transactions' =
+			1000 * DIVIDE ( [Total Cost], [Transactions] )
+		formatString: \$#,0
+		lineageTag: 3a004512-724a-5b52-939f-9f688999405e
+
+	measure 'Primary Cost' =
+			CALCULATE (
+			    [Total Cost],
+			    REMOVEFILTERS ( dim_policy_strategy ),
+			    dim_policy_strategy[is_primary] = TRUE ()
+			)
+		formatString: \$#,0
+		lineageTag: e7582db2-21e8-594f-896d-35986f6d7726
+
+	measure 'Comparator Cost' =
+			CALCULATE (
+			    [Total Cost],
+			    REMOVEFILTERS ( dim_policy_strategy ),
+			    dim_policy_strategy[is_primary_comparator] = TRUE ()
+			)
+		formatString: \$#,0
+		lineageTag: 1a20772a-8ccd-5a6b-9b1e-383eb682610d
+
+	measure 'Venn-Abers Saving vs Uncalibrated' =
+			[Comparator Cost] - [Primary Cost]
+		formatString: \$#,0;-\$#,0;\$0
+		lineageTag: 7a079983-e4f1-52bc-bbb2-84da11133794
+
+	measure 'Escalation Rate' =
+			DIVIDE (
+			    SUMX (
+			        fact_window_performance,
+			        fact_window_performance[escalate_rate] * fact_window_performance[transactions]
+			    ),
+			    [Transactions]
+			)
+		formatString: 0.00%
+		lineageTag: d8ea6117-d1c3-5653-98e4-b6d2755e5974
+
+	measure 'Block Rate' =
+			DIVIDE (
+			    SUMX (
+			        fact_window_performance,
+			        fact_window_performance[block_rate] * fact_window_performance[transactions]
+			    ),
+			    [Transactions]
+			)
+		formatString: 0.00%
+		lineageTag: ca5498d1-7b7d-5435-a26f-581a495d6e21
+
+	measure 'Budget Used %' =
+			DIVIDE ( [Escalation Rate], SELECTEDVALUE ( fact_window_performance[budget] ) )
+		formatString: 0.0%
+		lineageTag: 6d5bd3fc-3da3-53e6-8981-b06753df7942
+
+	measure 'Max Feature PSI' =
+			CALCULATE (
+			    MAX ( fact_drift_telemetry[value] ),
+			    fact_drift_telemetry[entity_type] = "feature",
+			    fact_drift_telemetry[metric] = "psi"
+			)
+		formatString: 0.000
+		lineageTag: 10ccf40c-d7d8-5dd3-92a4-f5872298ee84
+
+	measure 'Features Above PSI 0.2' =
+			CALCULATE (
+			    DISTINCTCOUNT ( fact_drift_telemetry[entity] ),
+			    fact_drift_telemetry[entity_type] = "feature",
+			    fact_drift_telemetry[metric] = "psi",
+			    fact_drift_telemetry[value] > 0.2
+			)
+		formatString: 0
+		lineageTag: 448f340d-f3ba-5d2c-87d0-238b28a21288
+
+	measure 'Score PSI' =
+			CALCULATE (
+			    MAX ( fact_drift_telemetry[value] ),
+			    fact_drift_telemetry[entity_type] = "score",
+			    fact_drift_telemetry[metric] = "psi"
+			)
+		formatString: 0.0000
+		lineageTag: 249945aa-d4cc-57d4-a072-b2650c891f74
+
+	measure 'ECE' =
+			CALCULATE (
+			    AVERAGE ( fact_drift_telemetry[value] ),
+			    fact_drift_telemetry[entity_type] = "calibration"
+			)
+		formatString: 0.0000
+		lineageTag: 8bb76024-6c4a-5549-b020-d0d1bfa4138c
+
+	measure 'Fraud Coverage (Class-Conditional)' =
+			CALCULATE (
+			    AVERAGE ( fact_drift_telemetry[value] ),
+			    fact_drift_telemetry[entity_type] = "conformal",
+			    fact_drift_telemetry[entity] = "mondrian_fraud"
+			)
+		formatString: 0.0%
+		lineageTag: 80f8dd34-e3e5-5ad6-b518-53b28cc54acc
+
+	measure 'Drift Status' =
+			SWITCH (
+			    TRUE (),
+			    [Score PSI] > 0.2, "Score shift: review the model",
+			    [Max Feature PSI] > 0.2, "Feature shift: watch",
+			    "Stable"
+			)
+		lineageTag: 3881485b-1f4b-5026-bcb4-65cc7f2a7e3a
+
+	measure 'Frontier Cost per 1,000' =
+			AVERAGE ( fact_budget_frontier[cost_per_1000_txns] )
+		formatString: \$#,0
+		lineageTag: a27782c2-8ea7-5c07-9e83-d487c7748d03
+
+	measure 'Frontier Net Savings' =
+			SUM ( fact_budget_frontier[net_savings_vs_approve_all] )
+		formatString: \$#,0
+		lineageTag: 6a379ff4-8054-5373-ae48-36eccf9976d5
+
+	measure 'Savings CI Low' =
+			SUM ( fact_budget_frontier[net_savings_ci_low] )
+		formatString: \$#,0
+		lineageTag: 76f6851d-5698-50a0-99f6-aa9840425543
+
+	measure 'Savings CI High' =
+			SUM ( fact_budget_frontier[net_savings_ci_high] )
+		formatString: \$#,0
+		lineageTag: 0bf38632-2e5a-55fb-8b49-13dc4b163d30
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 948510b7-d6d1-5727-b4e1-765738bc4910
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition 'Key Measures' = m
+		mode: import
+		source = #table(type table [Placeholder = text], {})

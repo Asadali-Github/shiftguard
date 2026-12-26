@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ShiftGuard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "418141fa-e639-52ff-9fd5-d8468f9bfb6c"
+  }
+}

@@ -6,7 +6,7 @@
 
 ShiftGuard is an end-to-end fraud decision system built on 590,540 real card transactions (IEEE-CIS): a dbt and DuckDB feature layer with leakage tests, a calibrated LightGBM model, a cost-aware review policy, drift monitoring, and a FastAPI service in Docker.
 
-[Results report](results/summary_report.md) · [Model card](docs/MODEL_CARD.md) · [Specification](docs/SPEC.md) · [Power BI spec](bi/POWERBI_DASHBOARD_SPEC.md)
+[Results report](results/summary_report.md) · [Model card](docs/MODEL_CARD.md) · [Specification](docs/SPEC.md) · [Power BI dashboard](bi/POWERBI_DASHBOARD_SPEC.md)
 
 ## What I found
 
@@ -107,6 +107,12 @@ PSI measures how far a distribution has moved, and above 0.2 is usually called a
 
 ![Conformal coverage by class](results/conformal_coverage.png)
 
+## Power BI dashboard
+
+![Power BI Desktop dashboard: net saving, share of fraud loss removed and strategy comparison](bi/images/executive_summary.png)
+
+A three-page report built in Power BI Desktop from the real test results. The other pages cover analyst capacity and weekly drift. The project file and formulas are in [`bi/`](bi/POWERBI_DASHBOARD_SPEC.md).
+
 ## Quickstart
 
 You need [uv](https://docs.astral.sh/uv/). It installs Python 3.12 for you.
@@ -138,7 +144,7 @@ Measured on my Windows laptop from a fresh clone, with packages and the Docker b
 | Step | Time | Expected result |
 |---|---:|---|
 | dbt build | 7 s | 39 of 39 passed (6 models, 33 tests) |
-| pytest | 25 to 45 s | 100 passed |
+| pytest | 25 to 45 s | 103 passed |
 | Docker build and start | 21 s | container reports healthy |
 
 The first run takes longer because it has to download the packages.
@@ -193,7 +199,8 @@ scripts/          experiment, Power BI export, demo bundle, docs sync
 api/              FastAPI service
 tests/            pytest suite and the synthetic fixture
 results/          real result tables and charts
-bi/ docs/         Power BI spec, model card, specification
+bi/               Power BI project, screenshots and build guide
+docs/             model card, specification
 ```
 
 Built by Asad Ali with Python, dbt, DuckDB, LightGBM, FastAPI and Docker. No paid LLM or API calls. Code is under the [MIT licence](LICENSE).

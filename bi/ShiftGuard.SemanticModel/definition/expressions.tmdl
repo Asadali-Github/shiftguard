@@ -1,0 +1,2 @@
+expression MartFolder = "C:\path\to\shiftguard\results\bi_marts\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3980cdb9-05b7-5539-a0cf-71181af92199

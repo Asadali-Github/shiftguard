@@ -1,6 +1,6 @@
 # ShiftGuard — System Specification
 
-Status: v0.1.0 (M0). This document is the contract every later milestone is checked against.
+Status: v1.0.0. This document is the contract every later milestone is checked against.
 If code and this spec disagree, the code is wrong until the spec is deliberately amended.
 
 ---
@@ -19,10 +19,10 @@ If code and this spec disagree, the code is wrong until the spec is deliberately
 | Storage & transforms | DuckDB + dbt (`dbt-duckdb`) | Raw ingestion, typed staging, chronological split, leak-free window features |
 | Scoring model | LightGBM | Raw fraud score `s(x)` trained on the Train split only |
 | Probability calibration | Venn-Abers (primary), Platt, Isotonic (comparators) | Map `s(x)` to calibrated `p(x) = P(y=1 \| x)`; Venn-Abers also gives an interval `[p0, p1]` |
-| Uncertainty | Split / class-conditional (Mondrian) Conformal Prediction (MAPIE) | Prediction sets `{0}`, `{1}`, `{0,1}` with finite-sample coverage guarantee under exchangeability |
+| Uncertainty | Split / class-conditional (Mondrian) Conformal Prediction (own implementation, checked against MAPIE) | Prediction sets `{0}`, `{1}`, `{0,1}` with finite-sample coverage guarantee under exchangeability |
 | Decision policy | `src/shiftguard` | Expected-loss minimisation + Value-of-Review ranking under a review budget |
 | Serving | FastAPI + Uvicorn, Docker | `GET /health`, `POST /score`, `POST /score/batch`, `GET /drift/summary`, decision telemetry to DuckDB |
-| Reporting | Power BI (`bi/`, `results/bi_marts/`), matplotlib/seaborn (`results/`) | Star-schema BI marts, DAX spec, weekly drift, calibration, cost and budget-frontier charts |
+| Reporting | Power BI (`bi/`, `results/bi_marts/`), matplotlib (`results/`) | Star-schema BI marts, DAX spec, weekly drift, calibration, cost and budget-frontier charts |
 
 Core idea: a model that ranks well (high AUC) can still make **expensive decisions** if its
 probabilities are miscalibrated, and calibration fitted on old data decays under drift.

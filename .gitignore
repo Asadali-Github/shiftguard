@@ -8,7 +8,8 @@ kaggle.json
 
 # Data (never committed; IEEE-CIS competition data may not be redistributed)
 data/raw/
-data/processed/
+data/processed/*
+!data/processed/.gitkeep
 *.duckdb*
 
 # Model artifacts (only the small synthetic demo bundle is committed)
